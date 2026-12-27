@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4f8">
+  <title>Simulasi Binary Search — Destinasi Wisata</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=4">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">ALGORITMA PENCARIAN · STUDI KASUS PARIWISATA</p>
+      <h1>Simulasi Binary Search</h1>
+      <p id="datasetInfo" class="subtitle">Memuat dataset destinasi wisata…</p>
+    </div>
+    <span class="complexity-badge">Kompleksitas <strong>O(log n)</strong></span>
+  </header>
+
+  <main class="dashboard">
+    <!-- KIRI: VISUALISASI ARRAY -->
+    <section class="card visualization-card" aria-labelledby="visualizationTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PROSES PENCARIAN</p>
+          <h2 id="visualizationTitle">Visualisasi Data Rating</h2>
+        </div>
+        <span class="section-tag">Data terurut</span>
+      </div>
+
+      <div id="tiles" class="tiles" aria-label="Data rating destinasi wisata terurut"></div>
+
+      <div class="pointer-group" aria-label="Posisi indeks pencarian">
+        <div class="pointer-box"><span>Low</span><strong id="vLow">–</strong></div>
+        <div class="pointer-box pointer-mid"><span>Mid</span><strong id="vMid">–</strong></div>
+        <div class="pointer-box"><span>High</span><strong id="vHigh">–</strong></div>
+      </div>
+
+      <p id="stepText" class="step-text">Tekan “Mulai Visualisasi” untuk melihat langkah pencarian.</p>
+      <div id="result" class="result" aria-live="polite"></div>
+
+      <div class="legend-block">
+        <h3>Keterangan warna</h3>
+        <ul class="legend">
+          <li><i class="swatch idle"></i>Belum dicari</li>
+          <li><i class="swatch in"></i>Area pencarian (Low–High)</li>
+          <li><i class="swatch mid"></i>Elemen tengah (Mid)</li>
+          <li><i class="swatch found"></i>Ditemukan</li>
+          <li><i class="swatch out"></i>Tereliminasi</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TENGAH: GRAFIK DAN REKAP -->
+    <div class="chart-column">
+      <section class="card chart-card" aria-labelledby="chartTitle">
+        <div class="section-heading centered-heading">
+          <div>
+            <p class="eyebrow">HASIL PENGUJIAN</p>
+            <h2 id="chartTitle">Grafik Perbandingan Performa</h2>
+          </div>
+        </div>
+        <div class="chartbox">
+          <canvas id="chart" aria-label="Grafik perbandingan waktu eksekusi iterative dan recursive"></canvas>
+        </div>
+        <p class="chart-caption">Rata-rata waktu eksekusi untuk setiap ukuran data.</p>
+      </section>
+
+      <section class="card records-card" aria-labelledby="recTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RINGKASAN PENGUKURAN</p>
+            <h2 id="recTitle">Rekap Waktu Eksekusi</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ukuran Data</th>
+                <th>Iterative (ms)</th>
+                <th>Recursive (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="recBody">
+              <tr>
+                <td colspan="3" class="muted">Belum ada data. Jalankan pengujian untuk melihat hasil.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="recInfo" class="recinfo"></p>
+      </section>
+    </div>
+
+    <!-- KANAN: CONTROL PANEL -->
+    <aside class="card control-panel" aria-labelledby="controlTitle">
+      <div class="control-heading">
+        <span class="control-icon" aria-hidden="true">⌕</span>
+        <div>
+          <p class="eyebrow">ATUR SIMULASI</p>
+          <h2 id="controlTitle">Control Panel</h2>
+        </div>
+      </div>
+
+      <button id="btnStart" class="btn btn-primary btn-wide" type="button">Mulai Visualisasi</button>
+      <button id="btnReset" class="btn btn-soft btn-wide" type="button">Reset Grafik</button>
+
+      <div class="control-divider"></div>
+
+      <label class="field-label" for="vizAlgo">Algoritma visualisasi
+        <select id="vizAlgo">
+          <option value="iter">Iterative</option>
+          <option value="rec">Recursive</option>
+        </select>
+      </label>
+
+      <label class="field-label" for="size">Ukuran data (Input Size)
+        <input id="size" type="number" min="2" max="437" value="25" inputmode="numeric">
+      </label>
+
+      <label class="field-label" for="k">Jumlah pengulangan (K)
+        <input id="k" type="number" min="1" max="1000" value="20" inputmode="numeric">
+      </label>
+
+      <label class="field-label" for="rating">Rating yang dicari
+        <select id="rating"></select>
+      </label>
+
+      <div class="control-actions">
+        <button id="btnIter" class="btn btn-iter btn-wide" type="button">Jalankan Iterative</button>
+        <button id="btnRec" class="btn btn-rec btn-wide" type="button">Jalankan Recursive</button>
+        <button id="btnAll" class="btn btn-outline btn-wide" type="button">Uji Semua Ukuran</button>
+      </div>
+
+      <div class="control-note">
+        <strong>Catatan</strong>
+        <p>Pastikan ukuran data dan rating sudah dipilih sebelum menjalankan pengujian.</p>
+      </div>
+    </aside>
+
+    <!-- BAGIAN BAWAH: ANALISIS -->
+    <section class="card analysis-card" aria-labelledby="analysisTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PEMBAHASAN</p>
+          <h2 id="analysisTitle">Analisis Algoritma</h2>
+        </div>
+        <span class="section-tag">Binary Search</span>
+      </div>
+
+      <div class="analysis-grid">
+        <article>
+          <h3>Pengertian dan Cara Kerja</h3>
+          <p>Binary Search mencari nilai pada data yang <b>sudah terurut</b> dengan membandingkan nilai target ke elemen tengah (Mid). Jika target lebih besar, bagian kiri dibuang; jika lebih kecil, bagian kanan dibuang. Area Low–High terus menyempit sampai target ditemukan atau area habis. Data pada simulasi ini diurutkan berdasarkan rating secara ascending. Untuk rating yang sama, algoritma mencari <b>posisi pertama</b> (first occurrence), lalu menampilkan semua destinasi dengan rating tersebut.</p>
+        </article>
+
+        <article>
+          <h3>Iterative dan Recursive</h3>
+          <p>Versi iterative memperbarui Low dan High di dalam perulangan <code>while</code>. Versi recursive memanggil dirinya sendiri dengan Low/High baru dan berhenti pada base case <code>low &gt; high</code>. Keduanya melakukan langkah pencarian yang sama sehingga hasil indeksnya identik.</p>
+        </article>
+
+        <article>
+          <h3>Kompleksitas</h3>
+          <table class="mini">
+            <thead><tr><th>Metode</th><th>Waktu</th><th>Ruang</th></tr></thead>
+            <tbody>
+              <tr><td>Iterative</td><td>O(log n)</td><td>O(1)</td></tr>
+              <tr><td>Recursive</td><td>O(log n)</td><td>O(log n)</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <h3 class="comparison-title">Hasil Perbandingan Waktu</h3>
+      <p id="analysis" class="analysis-result">Jalankan Iterative dan Recursive pada ukuran data yang sama untuk melihat perbandingan.</p>
+      <p class="method-note">Waktu per pencarian diukur menggunakan <code>performance.now()</code>. Setiap percobaan menjalankan 2.000 pencarian berturut-turut setelah warm-up, kemudian hasilnya dibagi 2.000. Waktu animasi tidak ikut dihitung.</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+  <script src="{{ url_for('static', filename='script.js') }}?v=4"></script>
+</body>
+</html>
