@@ -1,3 +1,13 @@
+# Kelompok : Semangat Tubes
+
+Anggota Kelompok :
+1. Cofa Xavier Marvel : 109082500001
+2. Alma Bonita Mia Wardhana : 109082500015
+3. Nur Fitri Rachmadilla Dewanti : 109082500057
+
+# Kelas - S1IF-13-04
+
+
 # Simulasi Binary Search – Destinasi Wisata Indonesia
 
 Simulasi Binary Search **Iterative** dan **Recursive** dengan kompleksitas waktu teoretis `O(log n)` pada dataset Indonesia Tourism Destination (437 destinasi). Data diurutkan berdasarkan `Rating` secara ascending. Untuk rating yang sama, algoritma mencari **first occurrence**, lalu menampilkan seluruh destinasi dengan rating tersebut.
