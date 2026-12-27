@@ -2,20 +2,6 @@
 
 Simulasi Binary Search **Iterative** dan **Recursive** dengan kompleksitas waktu teoretis `O(log n)` pada dataset Indonesia Tourism Destination (437 destinasi). Data diurutkan berdasarkan `Rating` secara ascending. Untuk rating yang sama, algoritma mencari **first occurrence**, lalu menampilkan seluruh destinasi dengan rating tersebut.
 
-## Menjalankan aplikasi
-
-1. Ekstrak file ZIP.
-2. Buka folder `proj` hasil ekstraksi (folder yang berisi `app.py`).
-3. Jalankan perintah berikut di terminal:
-
-   ```bash
-   pip install -r requirements.txt
-   python app.py  # aplikasi berjalan di port 5001
-   ```
-
-4. Buka `http://127.0.0.1:5001` di browser.
-
-> Jalankan `app.py` dari folder `proj` hasil ekstraksi ZIP ini. Versi ini menggunakan port `5001` agar tidak tertukar dengan server lama yang mungkin masih berjalan di port `5000`. Hentikan server lama dengan `Ctrl + C`, lalu jalankan `app.py` dari folder `proj` pada ZIP ini.
 
 ## Struktur proyek
 
