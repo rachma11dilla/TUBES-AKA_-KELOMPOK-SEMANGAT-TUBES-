@@ -1,11 +1,11 @@
-# Kelompok : Semangat Tubes
+# Kelompok : semangatTubes
+
+Kelas - S1IF-13-04
 
 Anggota Kelompok :
 1. Cofa Xavier Marvel : 109082500001
 2. Alma Bonita Mia Wardhana : 109082500015
 3. Nur Fitri Rachmadilla Dewanti : 109082500057
-
-# Kelas - S1IF-13-04
 
 
 # Simulasi Binary Search – Destinasi Wisata Indonesia
